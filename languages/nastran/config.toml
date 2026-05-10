@@ -1,0 +1,5 @@
+name = "Nastran Bulk Data"
+grammar = "cae_deck"
+path_suffixes = ["bdf", "nas", "dat"]
+line_comments = ["$ "]
+tab_size = 8

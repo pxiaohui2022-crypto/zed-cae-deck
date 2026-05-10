@@ -1,0 +1,5 @@
+name = "Ansys APDL"
+grammar = "cae_deck"
+path_suffixes = ["cdb", "mac", "ans"]
+line_comments = ["! "]
+tab_size = 8

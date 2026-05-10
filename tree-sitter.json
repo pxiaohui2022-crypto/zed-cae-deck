@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "cae_deck",
+      "camelcase": "CaeDeck",
+      "title": "CAE Deck",
+      "scope": "source.cae_deck",
+      "file-types": [
+        "inp",
+        "dat",
+        "bdf",
+        "nas",
+        "fem",
+        "k",
+        "key",
+        "dyn",
+        "cdb",
+        "mac",
+        "ans",
+        "comm",
+        "mail",
+        "export"
+      ],
+      "injection-regex": "^(cae[_-]?deck|abaqus|ansys|apdl|nastran|optistruct|ls[_-]?dyna|code[_-]?aster)$",
+      "class-name": "TreeSitterCaeDeck"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for common CAE solver deck files.",
+    "authors": [
+      {
+        "name": "oem"
+      }
+    ],
+    "links": {
+      "repository": "file:///home/oem/zedplugin"
+    }
+  }
+}

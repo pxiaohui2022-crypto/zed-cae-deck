@@ -1,0 +1,8 @@
+# Minimal Code_Aster command file
+DEBUT()
+mesh = LIRE_MAILLAGE(FORMAT='MED')
+model = AFFE_MODELE(
+    MAILLAGE=mesh,
+    AFFE=_F(TOUT='OUI', PHENOMENE='MECANIQUE', MODELISATION='3D'),
+)
+FIN()

@@ -1,0 +1,88 @@
+==================
+Mixed CAE deck
+==================
+
+** Abaqus comment
+*ELEMENT, TYPE=C3D8R, ELSET=SOLID
+1, 1, 2, 3
+$ Nastran comment
+GRID,1,,0.,0.,0.
+! Ansys comment
+/PREP7
+MP,EX,1,2.1E5
+# Code_Aster comment
+mesh = LIRE_MAILLAGE(FORMAT='MED')
+
+---
+
+(source_file
+  (line_ending)
+  (comment)
+  (line_ending)
+  (keyword_line
+    keyword: (star_keyword)
+    (delimiter)
+    (whitespace)
+    (parameter
+      name: (identifier)
+      value: (identifier))
+    (delimiter)
+    (whitespace)
+    (parameter
+      name: (identifier)
+      value: (identifier)))
+  (line_ending)
+  (command_line
+    (number)
+    (delimiter)
+    (whitespace)
+    (number)
+    (delimiter)
+    (whitespace)
+    (number)
+    (delimiter)
+    (whitespace)
+    (number))
+  (line_ending)
+  (comment)
+  (line_ending)
+  (command_line
+    (identifier)
+    (delimiter)
+    (number)
+    (delimiter)
+    (delimiter)
+    (number)
+    (delimiter)
+    (number)
+    (delimiter)
+    (number))
+  (line_ending)
+  (comment)
+  (line_ending)
+  (keyword_line
+    keyword: (slash_keyword))
+  (line_ending)
+  (command_line
+    (identifier)
+    (delimiter)
+    (identifier)
+    (delimiter)
+    (number)
+    (delimiter)
+    (number))
+  (line_ending)
+  (comment)
+  (line_ending)
+  (command_line
+    (identifier)
+    (whitespace)
+    (operator)
+    (whitespace)
+    (identifier)
+    (operator)
+    (parameter
+      name: (identifier)
+      value: (string))
+    (operator))
+  (line_ending))

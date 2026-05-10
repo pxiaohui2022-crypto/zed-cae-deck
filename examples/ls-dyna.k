@@ -1,0 +1,12 @@
+$ Minimal LS-DYNA keyword deck
+*KEYWORD
+*TITLE
+simple block
+*NODE
+1,0.0,0.0,0.0
+2,1.0,0.0,0.0
+*ELEMENT_SOLID
+1,1,1,2,3,4,5,6,7,8
+*MAT_ELASTIC
+1,7.85e-9,210000.,0.3
+*END

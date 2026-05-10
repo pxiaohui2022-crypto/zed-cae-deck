@@ -1,0 +1,9 @@
+$ Minimal Nastran bulk data
+SOL 101
+CEND
+BEGIN BULK
+GRID,1,,0.,0.,0.
+GRID,2,,1.,0.,0.
+CBAR,10,1,1,2,0.,1.,0.
+MAT1,1,2.1+5,,0.3
+ENDDATA

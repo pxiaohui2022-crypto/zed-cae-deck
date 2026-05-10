@@ -1,0 +1,47 @@
+{
+  "name": "tree-sitter-cae-deck",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar and Zed language extension for common CAE solver deck files.",
+  "main": "grammar.js",
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "parse:examples": "tree-sitter parse examples/*"
+  },
+  "keywords": [
+    "tree-sitter",
+    "zed-extension",
+    "cae",
+    "abaqus",
+    "ansys",
+    "nastran",
+    "optistruct",
+    "ls-dyna",
+    "code-aster"
+  ],
+  "author": "oem",
+  "license": "MIT",
+  "devDependencies": {
+    "tree-sitter-cli": "^0.25.10"
+  },
+  "tree-sitter": [
+    {
+      "scope": "source.cae_deck",
+      "file-types": [
+        "inp",
+        "dat",
+        "bdf",
+        "nas",
+        "fem",
+        "k",
+        "key",
+        "dyn",
+        "cdb",
+        "mac",
+        "ans",
+        "comm",
+        "mail",
+        "export"
+      ]
+    }
+  ]
+}
