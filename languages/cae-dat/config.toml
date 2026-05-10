@@ -1,5 +1,0 @@
-name = "CAE Deck (.dat)"
-grammar = "cae_deck"
-path_suffixes = ["dat"]
-line_comments = ["$ ", "! "]
-tab_size = 8
