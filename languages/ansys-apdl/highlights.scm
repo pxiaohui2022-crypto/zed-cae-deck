@@ -2,20 +2,32 @@
 
 (comment) @comment
 
+((comment) @comment.todo
+  (#match? @comment.todo "TODO|FIXME|BUG|HACK|WARN|WARNING|ERROR|NOTE|注意|警告|错误"))
+
+((comment) @comment.documentation
+  (#match? @comment.documentation "[-*=]{3,}"))
+
 ((command_line
   command: (command_name
-    (identifier) @keyword))
-  (#match? @keyword "^[A-Za-z][A-Za-z0-9_.'-]*$"))
+    (identifier) @function.builtin))
+  (#match? @function.builtin "^[A-Za-z][A-Za-z0-9_.'-]*$"))
 
 
 ; Fallbacks keep newer solver keywords readable before the data is refreshed.
-[(star_keyword) (slash_keyword) (tilde_keyword) (fold_star_keyword) (fold_slash_keyword)] @keyword
+(data_block_start_line
+  command: (command_name) @keyword.directive)
 
-(apdl_variable) @variable
+(bulk_data_card_line
+  command: (command_name) @type.builtin)
+
+[(star_keyword) (slash_keyword) (tilde_keyword) (fold_star_keyword) (fold_slash_keyword)] @keyword.directive
+
+(apdl_variable) @variable.special
 (parameter_reference) @variable.special
 
 (parameter
-  name: (identifier) @property)
+  name: (identifier) @attribute)
 
 (parameter
   value: (number) @number)
@@ -27,10 +39,10 @@
   value: (identifier) @variable)
 
 (keyword_line
-  (identifier) @variable)
+  (identifier) @constant)
 
 (fold_keyword_line
-  (identifier) @variable)
+  (identifier) @constant)
 
 (command_line
   (number) @number)

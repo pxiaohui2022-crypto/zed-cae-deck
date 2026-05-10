@@ -2,15 +2,27 @@
 
 (comment) @comment
 
+((comment) @comment.todo
+  (#match? @comment.todo "TODO|FIXME|BUG|HACK|WARN|WARNING|ERROR|NOTE|注意|警告|错误"))
+
+((comment) @comment.documentation
+  (#match? @comment.documentation "[-*=]{3,}"))
+
 
 ; Fallbacks keep newer solver keywords readable before the data is refreshed.
-[(star_keyword) (slash_keyword) (tilde_keyword) (fold_star_keyword) (fold_slash_keyword)] @keyword
-(command_name) @function
-(apdl_variable) @variable
+(data_block_start_line
+  command: (command_name) @keyword.directive)
+
+(bulk_data_card_line
+  command: (command_name) @type.builtin)
+
+[(star_keyword) (slash_keyword) (tilde_keyword) (fold_star_keyword) (fold_slash_keyword)] @keyword.directive
+(command_name) @variable
+(apdl_variable) @variable.special
 (parameter_reference) @variable.special
 
 (parameter
-  name: (identifier) @property)
+  name: (identifier) @attribute)
 
 (parameter
   value: (number) @number)
@@ -22,10 +34,10 @@
   value: (identifier) @variable)
 
 (keyword_line
-  (identifier) @variable)
+  (identifier) @constant)
 
 (fold_keyword_line
-  (identifier) @variable)
+  (identifier) @constant)
 
 (command_line
   (number) @number)
