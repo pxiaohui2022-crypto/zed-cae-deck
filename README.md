@@ -5,8 +5,8 @@ Zed language extension for syntax highlighting common CAE solver deck files.
 Supported language entries:
 
 - Abaqus Input: `.inp`
-- Ansys APDL / CDB: `.cdb`, `.mac`, `.ans`, `.dat`
-- Nastran Bulk Data: `.bdf`, `.nas`
+- Ansys APDL / CDB: `.cdb`, `.mac`, `.ans`; `.dat` by MAPDL header
+- Nastran Bulk Data: `.bdf`, `.nas`; `.dat` by Nastran header
 - OptiStruct Bulk Data: `.fem`
 - LS-DYNA Keyword: `.k`, `.key`, `.dyn`
 - Code_Aster: `.comm`, `.mail`, `.export`
@@ -25,6 +25,10 @@ Large generated numeric blocks are parsed as hidden data lines instead of
 highlighting every numeric field. APDL `n,`, `e,`, and `en,` bulk rows use the
 same fast path. This keeps multi-million-line solver decks usable in Zed while
 preserving command/card highlighting around those blocks.
+
+Ambiguous `.dat` files are not assigned by suffix alone. Zed's first-line
+matching is used to recognize common MAPDL and Nastran headers, avoiding a fixed
+`.dat` preference between the two formats.
 
 Generated keyword coverage:
 

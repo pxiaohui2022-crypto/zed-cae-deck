@@ -1,5 +1,6 @@
 name = "Ansys APDL"
 grammar = "cae_deck"
-path_suffixes = ["cdb", "mac", "ans", "dat"]
+path_suffixes = ["cdb", "mac", "ans"]
+first_line_pattern = '(?i)^\s*(?:/batch\b|/config\b|/prep7\b|/solu\b|/post[0-9]?\b|/com\b.*(?:ansys|mapdl|workbench)|!.*(?:ansys|mapdl|workbench)|\*(?:get|dim|set|if|do|endif)\b|nblock\b|eblock\b|finish\b|fini\b)'
 line_comments = ["! "]
 tab_size = 8
