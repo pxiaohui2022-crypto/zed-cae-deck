@@ -8,4 +8,4 @@ repository = "file:///home/oem/zedplugin"
 
 [grammars.cae_deck]
 repository = "file:///home/oem/zedplugin"
-rev = "debc03e00891f14cd9ebf9f6d747b045fa36cde4"
+rev = "ee13f5457b675d47f2b1ad163874a8ffe11af055"
