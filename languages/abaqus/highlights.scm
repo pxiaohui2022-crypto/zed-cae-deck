@@ -4,7 +4,7 @@
 
 
 ; Fallbacks keep newer solver keywords readable before the data is refreshed.
-[(star_keyword) (slash_keyword) (tilde_keyword)] @keyword
+[(star_keyword) (slash_keyword) (tilde_keyword) (fold_star_keyword) (fold_slash_keyword)] @keyword
 (command_name) @function
 (apdl_variable) @variable
 (parameter_reference) @variable.special
@@ -24,6 +24,9 @@
 (keyword_line
   (identifier) @variable)
 
+(fold_keyword_line
+  (identifier) @variable)
+
 (command_line
   (number) @number)
 
@@ -34,6 +37,12 @@
   (number) @number)
 
 (keyword_line
+  (string) @string)
+
+(fold_keyword_line
+  (number) @number)
+
+(fold_keyword_line
   (string) @string)
 
 (delimiter) @punctuation.delimiter

@@ -20,26 +20,22 @@ mesh = LIRE_MAILLAGE(FORMAT='MED')
 
 (source_file
   (comment)
-  (keyword_line
-    keyword: (star_keyword)
-    (delimiter)
-    (parameter
-      name: (identifier)
-      (equals)
-      value: (identifier))
-    (delimiter)
-    (parameter
-      name: (identifier)
-      (equals)
-      value: (identifier)))
-  (comment)
-  (bulk_data_card_line
-    command: (command_name))
-  (bulk_data_card_line
-    command: (command_name))
-  (bulk_data_card_line
-    command: (command_name))
-  (comment)
+  (keyword_block
+    header: (fold_keyword_line
+      keyword: (fold_star_keyword)
+      (delimiter)
+      (parameter
+        name: (identifier)
+        (equals)
+        value: (identifier))
+      (delimiter)
+      (parameter
+        name: (identifier)
+        (equals)
+        value: (identifier))))
+  (bulk_data_block
+    (bulk_data_card_line
+      command: (command_name)))
   (keyword_line
     keyword: (slash_keyword))
   (command_line
@@ -53,10 +49,10 @@ mesh = LIRE_MAILLAGE(FORMAT='MED')
     (number))
   (comment)
   (command_line
-    command: (command_name
-      (identifier))
-    (equals)
-    (identifier)
+    command: (parameter
+      name: (identifier)
+      (equals)
+      value: (identifier))
     (operator)
     (parameter
       name: (identifier)

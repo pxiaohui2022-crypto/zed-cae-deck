@@ -26,6 +26,21 @@
     }
   },
   {
+    "type": "bulk_data_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "bulk_data_card_line",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "bulk_data_card_line",
     "named": true,
     "fields": {
@@ -152,6 +167,166 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "data_block",
+    "named": true,
+    "fields": {
+      "header": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "data_block_start_line",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "data_block_start_line",
+    "named": true,
+    "fields": {
+      "command": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "delimiter",
+          "named": true
+        },
+        {
+          "type": "equals",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parameter",
+          "named": true
+        },
+        {
+          "type": "parameter_reference",
+          "named": true
+        },
+        {
+          "type": "punctuation",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "fold_keyword_line",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "fold_slash_keyword",
+            "named": true
+          },
+          {
+            "type": "fold_star_keyword",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "delimiter",
+          "named": true
+        },
+        {
+          "type": "equals",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parameter",
+          "named": true
+        },
+        {
+          "type": "parameter_reference",
+          "named": true
+        },
+        {
+          "type": "punctuation",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "keyword_block",
+    "named": true,
+    "fields": {
+      "header": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "fold_keyword_line",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -286,6 +461,10 @@
           "named": true
         },
         {
+          "type": "bulk_data_block",
+          "named": true
+        },
+        {
           "type": "bulk_data_card_line",
           "named": true
         },
@@ -298,7 +477,31 @@
           "named": true
         },
         {
+          "type": "continuation_data_line",
+          "named": true
+        },
+        {
+          "type": "data_block",
+          "named": true
+        },
+        {
+          "type": "data_line",
+          "named": true
+        },
+        {
+          "type": "fold_keyword_line",
+          "named": true
+        },
+        {
+          "type": "keyword_block",
+          "named": true
+        },
+        {
           "type": "keyword_line",
+          "named": true
+        },
+        {
+          "type": "word_data_line",
           "named": true
         }
       ]
@@ -313,11 +516,27 @@
     "named": true
   },
   {
+    "type": "continuation_data_line",
+    "named": true
+  },
+  {
+    "type": "data_line",
+    "named": true
+  },
+  {
     "type": "delimiter",
     "named": true
   },
   {
     "type": "equals",
+    "named": true
+  },
+  {
+    "type": "fold_slash_keyword",
+    "named": true
+  },
+  {
+    "type": "fold_star_keyword",
     "named": true
   },
   {
@@ -358,6 +577,10 @@
   },
   {
     "type": "tilde_keyword",
+    "named": true
+  },
+  {
+    "type": "word_data_line",
     "named": true
   }
 ]

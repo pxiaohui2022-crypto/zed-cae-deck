@@ -24,10 +24,11 @@ parameter references across fixed-field and comma-delimited deck styles.
 Large generated data blocks are parsed through lightweight paths instead of
 highlighting every numeric field. Pure numeric rows cover Abaqus, LS-DYNA,
 Radioss, APDL `NBLOCK`/`EBLOCK`, and similar tabular sections. Nastran and
-OptiStruct bulk cards keep the card name visible while their field tails are
-hidden, and APDL `n,`, `e,`, and `en,` rows still use the full-line fast path.
-This keeps multi-million-line solver decks usable in Zed while preserving
-command/card highlighting around those blocks.
+OptiStruct bulk cards keep the first card name visible while consecutive bulk
+tails are hidden as one block, and APDL `n,`, `e,`, and `en,` rows still use the
+full-line fast path. Zed folding is enabled for large keyword, data, and bulk
+blocks so node/element tables can be collapsed without parsing every field into
+the visible syntax tree.
 
 Both Ansys APDL and Nastran register `.dat` because the extension should keep
 that shared suffix available for either solver. Use Zed's language selector if a

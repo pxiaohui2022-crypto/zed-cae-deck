@@ -28,41 +28,92 @@ const BULK_DATA_CARD_NAME = new RegExp(`(?:${[
   "DAREA",
 ].join("|")})\\*?`);
 
+const FOLD_STAR_KEYWORD = /\*(?:[Nn][Oo][Dd][Ee]|[Ee][Ll][Ee][Mm][Ee][Nn][Tt]|[Nn][Ss][Ee][Tt]|[Ee][Ll][Ss][Ee][Tt])[A-Za-z0-9_+\-/()]*(?:[ \t]+[A-Za-z0-9_+\-/()]+)*/;
+const FOLD_SLASH_KEYWORD = /\/{1,2}(?:NODE|SHELL|BRICK|TETRA|TRIA|QUAD)(?:\/[A-Za-z0-9_@+-]+)*/;
+const APDL_BULK_LINE = /[ \t\f]*(?:[Ee](?:[Nn])?|[Nn]),[^\r\n]*/;
+const COMMENT_LINE = /[ \t\f]*(?:\*\*|\$|!|#|%)[^\r\n]*/;
+const NUMERIC_DATA_LINE = /[ \t\f]*[+-]?(?:\d|\.)[^\r\n]*/;
+const CONTINUATION_DATA_LINE = /[ \t\f]*(?:\+|\*[ \t,+\-0-9.])[^\r\n]*/;
+const FORMAT_DATA_LINE = /[ \t\f]*\([^\r\n]*/;
+const KEYWORD_BLOCK_BODY = new RegExp(
+  `(?:\\r?\\n(?:${[
+    COMMENT_LINE.source,
+    NUMERIC_DATA_LINE.source,
+    CONTINUATION_DATA_LINE.source,
+    FORMAT_DATA_LINE.source,
+    APDL_BULK_LINE.source,
+  ].join("|")}))+`,
+);
+const DATA_BLOCK_BODY = KEYWORD_BLOCK_BODY;
+const BULK_DATA_CARD_LINE = new RegExp(
+  `[ \\t\\f]*${BULK_DATA_CARD_NAME.source}(?:[ \\t\\f]*(?:,|\\*)|[ \\t\\f]+[+-]?(?:\\d|\\.))[^\\r\\n]*`,
+);
+const BULK_DATA_BLOCK_BODY = new RegExp(
+  `(?:\\r?\\n(?:${[
+    COMMENT_LINE.source,
+    NUMERIC_DATA_LINE.source,
+    CONTINUATION_DATA_LINE.source,
+    BULK_DATA_CARD_LINE.source,
+  ].join("|")}))+`,
+);
+
 module.exports = grammar({
   name: "cae_deck",
 
-  extras: $ => [],
+  extras: $ => [$._whitespace],
 
   word: $ => $.identifier,
 
   rules: {
     source_file: $ => seq(
       repeat(choice(
-        seq($._line_body, $._line_ending),
+        seq(choice($.keyword_block, $.data_block, $.bulk_data_block, $._line_body), $._line_ending),
         $._line_ending,
       )),
-      optional($._line_body),
+      optional(choice($.keyword_block, $.data_block, $.bulk_data_block, $._line_body)),
     ),
 
     _line_body: $ => choice(
       $.comment,
+      $.fold_keyword_line,
       $.keyword_line,
-      $._data_line,
-      $._continuation_data_line,
-      $._bulk_command_line,
+      $.word_data_line,
+      $.data_line,
+      $.continuation_data_line,
+      $._apdl_bulk_line,
       $.bulk_data_card_line,
       $.assignment_line,
       $.command_line,
-      $._whitespace,
     ),
 
-    keyword_line: $ => seq(
+    keyword_block: $ => prec(1, prec.right(seq(
+      field("header", $.fold_keyword_line),
+      $._keyword_block_body,
+    ))),
+
+    data_block: $ => prec(1, prec.right(seq(
+      field("header", $.data_block_start_line),
+      $._data_block_body,
+    ))),
+
+    bulk_data_block: $ => prec(1, prec.right(seq(
+      $.bulk_data_card_line,
+      $._bulk_data_block_body,
+    ))),
+
+    keyword_line: $ => prec.left(seq(
       optional($._whitespace),
       field("keyword", choice($.star_keyword, $.slash_keyword, $.tilde_keyword)),
       repeat($._item),
-    ),
+    )),
 
-    command_line: $ => seq(
+    fold_keyword_line: $ => prec.left(seq(
+      optional($._whitespace),
+      field("keyword", choice($.fold_star_keyword, $.fold_slash_keyword)),
+      repeat($._item),
+    )),
+
+    command_line: $ => prec.left(seq(
       optional($._whitespace),
       field("command", choice(
         $.parameter,
@@ -76,7 +127,7 @@ module.exports = grammar({
         $.punctuation,
       )),
       repeat($._item),
-    ),
+    )),
 
     assignment_line: $ => prec(2, seq(
       optional($._whitespace),
@@ -86,20 +137,21 @@ module.exports = grammar({
       optional($._assignment_tail),
     )),
 
-    _bulk_command_line: $ => seq(
+    data_block_start_line: $ => prec(2, seq(
       optional($._whitespace),
-      $._bulk_command_name,
-      $._apdl_bulk_data_tail,
-    ),
+      field("command", alias($._data_block_command_name, $.command_name)),
+      repeat($._item),
+    )),
 
-    bulk_data_card_line: $ => seq(
+    _apdl_bulk_line: _ => token(prec(3, APDL_BULK_LINE)),
+
+    bulk_data_card_line: $ => prec(2, seq(
       optional($._whitespace),
       field("command", alias($._bulk_data_card_name, $.command_name)),
       $._bulk_data_card_tail,
-    ),
+    )),
 
     _item: $ => choice(
-      $._whitespace,
       $.comment,
       $.parameter,
       $.parameter_reference,
@@ -130,23 +182,29 @@ module.exports = grammar({
       /%[^%\r\n]+%/,
     )),
 
-    comment: _ => token(choice(
+    comment: _ => token(prec(3, choice(
       seq("**", /[^\r\n]*/),
       seq("$", /[^\r\n]*/),
       seq("!", /[^\r\n]*/),
       seq("#", /[^\r\n]*/),
       seq("%", /[^\r\n]*/),
-    )),
+    ))),
 
-    star_keyword: _ => token(/\*[A-Za-z][A-Za-z0-9_+\-/()]*(?:[ \t]+[A-Za-z0-9_+\-/()]+)*/),
-    slash_keyword: _ => token(/\/{1,2}[@A-Za-z][A-Za-z0-9_@-]*(?:\/[A-Za-z0-9_@+-]+)*/),
-    tilde_keyword: _ => token(/~[A-Za-z][A-Za-z0-9_]*/),
-    _data_line: _ => token(/[ \t\f]*[+-]?(?:\d|\.)[^\r\n]*/),
-    _continuation_data_line: _ => token(/[ \t\f]*(?:\+|\*[ \t,+\-0-9.])[^\r\n]*/),
-    _bulk_command_name: _ => token(/[Ee](?:[Nn])?|[Nn]/),
-    _bulk_data_card_name: _ => token(BULK_DATA_CARD_NAME),
-    _apdl_bulk_data_tail: _ => token(/,[^\r\n]*/),
-    _bulk_data_card_tail: _ => token(/(?:[ \t\f]*(?:,|\*)|[ \t\f]+[+-]?(?:\d|\.))[^\r\n]*/),
+    star_keyword: _ => token(prec(3, /\*[A-Za-z][A-Za-z0-9_+\-/()]*(?:[ \t]+[A-Za-z0-9_+\-/()]+)*/)),
+    slash_keyword: _ => token(prec(3, /\/{1,2}[@A-Za-z][A-Za-z0-9_@-]*(?:\/[A-Za-z0-9_@+-]+)*/)),
+    tilde_keyword: _ => token(prec(3, /~[A-Za-z][A-Za-z0-9_]*/)),
+    fold_star_keyword: _ => token(prec(4, FOLD_STAR_KEYWORD)),
+    fold_slash_keyword: _ => token(prec(4, FOLD_SLASH_KEYWORD)),
+    _keyword_block_body: _ => token(prec(2, KEYWORD_BLOCK_BODY)),
+    _data_block_body: _ => token(prec(2, DATA_BLOCK_BODY)),
+    _bulk_data_block_body: _ => token(prec(2, BULK_DATA_BLOCK_BODY)),
+    word_data_line: _ => token(prec(2, /[ \t\f]*[A-Za-z][A-Za-z0-9_.+-]*(?:[ \t]+[A-Za-z][A-Za-z0-9_.+-]*)+(?:[ \t]+&)?[ \t\f]*/)),
+    data_line: _ => token(prec(3, /[ \t\f]*[+-]?(?:\d|\.)[^\r\n]*/)),
+    continuation_data_line: _ => token(prec(3, /[ \t\f]*(?:\+|\*[ \t,+\-0-9.])[^\r\n]*/)),
+    format_data_line: _ => token(prec(3, /[ \t\f]*\([^\r\n]*/)),
+    _data_block_command_name: _ => token(prec(3, /[NnEeCc][Bb][Ll][Oo][Cc][Kk]/)),
+    _bulk_data_card_name: _ => token(prec(3, BULK_DATA_CARD_NAME)),
+    _bulk_data_card_tail: _ => token(prec(2, /(?:[ \t\f]*(?:,|\*)|[ \t\f]+[+-]?(?:\d|\.))[^\r\n]*/)),
     apdl_variable: _ => token(prec(1, /_[A-Za-z][A-Za-z0-9_]*(?:\([^()\r\n]*\))?/)),
     _assignment_tail: _ => token(/[^\r\n]+/),
     identifier: _ => /[A-Za-z_][A-Za-z0-9_.'-]*/,
