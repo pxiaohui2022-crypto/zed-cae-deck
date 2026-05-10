@@ -1,0 +1,5 @@
+name = "Radioss"
+grammar = "cae_deck"
+path_suffixes = ["rad"]
+line_comments = ["# "]
+tab_size = 8

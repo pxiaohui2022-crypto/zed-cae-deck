@@ -10,10 +10,13 @@ Supported language entries:
 - OptiStruct Bulk Data: `.fem`
 - LS-DYNA Keyword: `.k`, `.key`, `.dyn`
 - Code_Aster: `.comm`, `.mail`, `.export`
+- Radioss: `.rad`
 
-The parser is intentionally shared and lightweight, while the language query
-files carry solver-specific keyword coverage. It highlights comments, solver
-keyword cards, APDL slash/star/tilde commands, parameter assignments, strings,
+The parser is intentionally shared and lightweight. Card-style keyword families
+such as `*...`, `/...`, and `~...` are highlighted structurally to keep large
+decks responsive, while exact command lists are used where they change the
+scope, such as Nastran/OptiStruct/APDL command names and Code_Aster calls. It
+highlights comments, solver keyword cards, parameter assignments, strings,
 numbers, delimiters, operators, and LS-DYNA parameter references across
 fixed-field and comma-delimited deck styles.
 
@@ -26,6 +29,8 @@ Generated keyword coverage:
 - LS-DYNA: 3168 keywords from PyDYNA `kwd.json`.
 - Code_Aster: 250 commands and 5941 Syntaxe identifiers from the local
   Code_Aster v18 documentation mirror.
+- Radioss: 785 keywords from the `sleutho.radioss` TextMate grammar plus
+  optional OpenRadioss sample decks.
 
 See `THIRD_PARTY.md` for source attribution and license notes.
 
@@ -44,6 +49,9 @@ See `THIRD_PARTY.md` for source attribution and license notes.
    ```sh
    CAE_KEYWORD_SOURCE_ROOT=/tmp/cae-keyword-sources \
    CODE_ASTER_DOC_ROOT=/home/oem/codeaster-doc \
+   RADIOSS_VSCODE_EXTENSION_ROOT=/home/oem/.vscode/extensions/sleutho.radioss-0.1.0 \
+   OPENRADIOSS_SOURCE_ROOT=/path/to/OpenRadioss \
+   RADIOSS_SAMPLE_ROOT=/path/to/local/radioss/decks \
    npm run update:keywords
    npm run generate
    ```
@@ -51,6 +59,8 @@ See `THIRD_PARTY.md` for source attribution and license notes.
    The source root should contain the checked-out upstream repositories listed
    in `THIRD_PARTY.md`. `CODE_ASTER_DOC_ROOT` should point at a local
    Code_Aster documentation mirror with `INDEX.md` and `markdown/u/`.
+   `RADIOSS_SAMPLE_ROOT` is optional and only adds keyword spellings observed in
+   local `.rad` or `.inc` decks.
 
 3. Verify the grammar and example highlighting:
 

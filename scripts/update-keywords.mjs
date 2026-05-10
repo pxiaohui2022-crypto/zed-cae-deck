@@ -10,6 +10,13 @@ const codeAsterDocRoot =
   (homeCodeAsterDocRoot && fs.existsSync(homeCodeAsterDocRoot)
     ? homeCodeAsterDocRoot
     : path.join(sourceRoot, "codeaster-doc"));
+const radiossExtensionRoot =
+  process.env.RADIOSS_VSCODE_EXTENSION_ROOT ||
+  (process.env.HOME
+    ? path.join(process.env.HOME, ".vscode/extensions/sleutho.radioss-0.1.0")
+    : path.join(sourceRoot, "radioss"));
+const openRadiossRoot = process.env.OPENRADIOSS_SOURCE_ROOT || path.join(sourceRoot, "OpenRadioss");
+const radiossSampleRoot = process.env.RADIOSS_SAMPLE_ROOT || "";
 const dataDir = path.join(repoRoot, "data");
 
 const highlightTargets = [
@@ -19,6 +26,7 @@ const highlightTargets = [
   "optistruct",
   "ls-dyna",
   "code-aster",
+  "radioss",
 ];
 
 function readText(file) {
@@ -187,16 +195,65 @@ function extractCodeAsterKeywords() {
   );
 }
 
+function normalizeRadiossKeyword(value) {
+  const keyword = value
+    .trim()
+    .replace(/\s+\([^)]*\)$/, "")
+    .replace(/\s+$/, "")
+    .replace(/(?:\/\d+)+$/, "")
+    .toUpperCase();
+  return keyword.startsWith("/RUN/") ? "/RUN" : keyword;
+}
+
+function extractRadiossKeywords() {
+  const keywords = [];
+  const grammarFile = path.join(radiossExtensionRoot, "syntaxes/rad.tmLanguage");
+
+  if (fs.existsSync(grammarFile)) {
+    const grammar = readText(grammarFile);
+    for (const match of grammar.matchAll(/<string>\^\(([\s\S]*?)\)\$<\/string>/g)) {
+      for (const rawKeyword of match[1].split("|")) {
+        const keyword = normalizeRadiossKeyword(rawKeyword);
+        if (/^\/{1,2}[@A-Z][A-Z0-9_@+-]*(?:\/[A-Z0-9_@+-]+)*$/.test(keyword)) {
+          keywords.push(keyword);
+        }
+      }
+    }
+  }
+
+  const sampleRoots = [
+    path.join(openRadiossRoot, "qa-tests"),
+    radiossSampleRoot,
+  ].filter((dir) => dir && fs.existsSync(dir));
+
+  for (const root of sampleRoots) {
+    for (const file of walk(root).filter((item) => /\.(?:rad|inc)$/i.test(item))) {
+      const text = readText(file);
+      for (const line of text.split(/\r?\n/)) {
+        const match = line.match(/^\s*(\/{1,2}[@A-Za-z][^\s#]*)/);
+        if (match) {
+          const keyword = normalizeRadiossKeyword(match[1]);
+          if (/^\/{1,2}[@A-Z][A-Z0-9_@+-]*(?:\/[A-Z0-9_@+-]+)*$/.test(keyword)) {
+            keywords.push(keyword);
+          }
+        }
+      }
+    }
+  }
+
+  writeList(
+    "radioss_keywords",
+    keywords,
+    "sleutho/radioss TextMate grammar plus optional OpenRadioss sample decks",
+  );
+}
+
 function walk(dir) {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
   return entries.flatMap((entry) => {
     const fullPath = path.join(dir, entry.name);
     return entry.isDirectory() ? walk(fullPath) : [fullPath];
   });
-}
-
-function regexEscape(value) {
-  return value.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
 }
 
 function scmString(value) {
@@ -214,17 +271,13 @@ function chunk(values, size) {
 function matchPatterns(node, capture, values, { prefix = "", chunks = 120 } = {}) {
   return chunk(cleanList(values), chunks)
     .map((items) => {
-      const terms = items.map(regexEscape).join("|");
-      const regex = `^(?i:${regexEscape(prefix)}(?:${terms}))$`;
-      return `((${node}) ${capture}\n  (#match? ${capture} "${scmString(regex)}"))`;
+      const terms = items.map((item) => `"${scmString(`${prefix}${item}`)}"`).join(" ");
+      return `((${node}) ${capture}\n  (#any-of? ${capture} ${terms}))`;
     })
     .join("\n\n");
 }
 
 function baseHighlight({
-  starKeywords = [],
-  slashKeywords = [],
-  tildeKeywords = [],
   commandNames = [],
   identifierFunctions = [],
   identifierProperties = [],
@@ -235,18 +288,6 @@ function baseHighlight({
     "(comment) @comment",
     "",
   ];
-
-  if (starKeywords.length) {
-    parts.push(matchPatterns("star_keyword", "@keyword", starKeywords, { prefix: "*" }));
-  }
-
-  if (slashKeywords.length) {
-    parts.push(matchPatterns("slash_keyword", "@keyword", slashKeywords, { prefix: "/" }));
-  }
-
-  if (tildeKeywords.length) {
-    parts.push(matchPatterns("tilde_keyword", "@keyword", tildeKeywords, { prefix: "~" }));
-  }
 
   if (commandNames.length) {
     parts.push(matchPatterns("command_name", "@keyword", commandNames));
@@ -307,30 +348,23 @@ function baseHighlight({
 
 function writeHighlights() {
   const apdlCommands = readList("ansys_apdl_commands");
-  const apdlStar = apdlCommands.filter((command) => command.startsWith("*")).map((command) => command.slice(1));
-  const apdlSlash = apdlCommands.filter((command) => command.startsWith("/")).map((command) => command.slice(1));
-  const apdlTilde = apdlCommands.filter((command) => command.startsWith("~")).map((command) => command.slice(1));
   const apdlPlain = apdlCommands.filter((command) => !/^[*/~]/.test(command));
   const codeAsterCommands = readList("code_aster_commands");
-  const codeAsterKeywords = readList("code_aster_keywords");
 
   const highlightByLanguage = {
-    abaqus: baseHighlight({ starKeywords: readList("abaqus_keywords") }),
+    abaqus: baseHighlight({}),
     "ansys-apdl": baseHighlight({
-      starKeywords: apdlStar,
-      slashKeywords: apdlSlash,
-      tildeKeywords: apdlTilde,
       commandNames: apdlPlain,
     }),
     nastran: baseHighlight({ commandNames: readList("nastran_cards") }),
     optistruct: baseHighlight({ commandNames: readList("optistruct_cards") }),
-    "ls-dyna": baseHighlight({ starKeywords: readList("lsdyna_keywords") }),
+    "ls-dyna": baseHighlight({}),
     "code-aster": baseHighlight({
       commandNames: codeAsterCommands,
       identifierFunctions: [...codeAsterCommands, "_F"],
-      identifierProperties: codeAsterKeywords,
       includeCommandNameFallback: false,
     }),
+    radioss: baseHighlight({}),
   };
 
   for (const language of highlightTargets) {
@@ -347,6 +381,7 @@ extractApdlCommands();
 extractNastranCards();
 extractOptistructCards();
 extractCodeAsterKeywords();
+extractRadiossKeywords();
 writeHighlights();
 
 for (const name of [
@@ -357,6 +392,7 @@ for (const name of [
   "lsdyna_keywords",
   "code_aster_commands",
   "code_aster_keywords",
+  "radioss_keywords",
 ]) {
   console.log(`${name}: ${readList(name).length}`);
 }

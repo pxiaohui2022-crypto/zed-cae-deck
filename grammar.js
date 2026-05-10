@@ -79,7 +79,7 @@ module.exports = grammar({
     )),
 
     star_keyword: _ => token(/\*[A-Za-z][A-Za-z0-9_+\-/()]*(?:[ \t]+[A-Za-z0-9_+\-/()]+)*/),
-    slash_keyword: _ => token(/\/[A-Za-z][A-Za-z0-9_]*/),
+    slash_keyword: _ => token(/\/{1,2}[@A-Za-z][A-Za-z0-9_@-]*(?:\/[A-Za-z0-9_@+-]+)*/),
     tilde_keyword: _ => token(/~[A-Za-z][A-Za-z0-9_]*/),
     identifier: _ => /[A-Za-z_][A-Za-z0-9_.'-]*/,
     number: _ => token(/[+-]?(?:(?:\d+\.\d*)|(?:\.\d+)|(?:\d+))(?:(?:[EeDd][+-]?\d+)|(?:[+-]\d+))?/),

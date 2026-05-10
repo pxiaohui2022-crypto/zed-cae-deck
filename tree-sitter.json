@@ -20,9 +20,10 @@
         "ans",
         "comm",
         "mail",
-        "export"
+        "export",
+        "rad"
       ],
-      "injection-regex": "^(cae[_-]?deck|abaqus|ansys|apdl|nastran|optistruct|ls[_-]?dyna|code[_-]?aster)$",
+      "injection-regex": "^(cae[_-]?deck|abaqus|ansys|apdl|nastran|optistruct|ls[_-]?dyna|code[_-]?aster|radioss)$",
       "class-name": "TreeSitterCaeDeck"
     }
   ],

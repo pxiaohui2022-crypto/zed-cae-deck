@@ -17,7 +17,8 @@
     "nastran",
     "optistruct",
     "ls-dyna",
-    "code-aster"
+    "code-aster",
+    "radioss"
   ],
   "author": "oem",
   "license": "MIT",
@@ -41,7 +42,8 @@
         "ans",
         "comm",
         "mail",
-        "export"
+        "export",
+        "rad"
       ]
     }
   ]

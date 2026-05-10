@@ -1,8 +1,9 @@
 # Third-Party Keyword Sources
 
 The generated keyword data in `data/*.txt` is refreshed by
-`scripts/update-keywords.mjs`. The highlight queries under `languages/*` are
-derived from those generated lists.
+`scripts/update-keywords.mjs`. The highlight queries under `languages/*` use
+the generated lists where exact matching changes the scope; card-style keyword
+families are highlighted structurally for performance.
 
 ## Sources
 
@@ -21,6 +22,9 @@ derived from those generated lists.
   Code_Aster v18 documentation, generated from
   `https://codeaster.gitlab.io/doc/docaster/`. The generator reads
   `CODE_ASTER_DOC_ROOT` and stores identifier names only.
+- Radioss keywords: `sleutho/radioss` TextMate grammar,
+  `https://github.com/sleutho/radioss`, MIT license, plus optional local
+  OpenRadioss sample decks read from `OPENRADIOSS_SOURCE_ROOT`.
 
 ## Code_Aster
 
