@@ -26,6 +26,22 @@
     }
   },
   {
+    "type": "bulk_data_card_line",
+    "named": true,
+    "fields": {
+      "command": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "bulk_data_card_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "command_line",
     "named": true,
     "fields": {
@@ -270,6 +286,10 @@
           "named": true
         },
         {
+          "type": "bulk_data_card_line",
+          "named": true
+        },
+        {
           "type": "command_line",
           "named": true
         },
@@ -286,6 +306,10 @@
   },
   {
     "type": "apdl_variable",
+    "named": true
+  },
+  {
+    "type": "bulk_data_card_name",
     "named": true
   },
   {

@@ -7,6 +7,9 @@ Mixed CAE deck
 1, 1, 2, 3
 $ Nastran comment
 GRID,1,,0.,0.,0.
+GRID    2       0       1.0     0.0     0.0
++       2.0     0.0     0.0
+CQUAD4  10      1       1       2       3       4
 ! Ansys comment
 /PREP7
 MP,EX,1,2.1E5
@@ -30,18 +33,12 @@ mesh = LIRE_MAILLAGE(FORMAT='MED')
       (equals)
       value: (identifier)))
   (comment)
-  (command_line
-    command: (command_name
-      (identifier))
-    (delimiter)
-    (number)
-    (delimiter)
-    (delimiter)
-    (number)
-    (delimiter)
-    (number)
-    (delimiter)
-    (number))
+  (bulk_data_card_line
+    command: (bulk_data_card_name))
+  (bulk_data_card_line
+    command: (bulk_data_card_name))
+  (bulk_data_card_line
+    command: (bulk_data_card_name))
   (comment)
   (keyword_line
     keyword: (slash_keyword))

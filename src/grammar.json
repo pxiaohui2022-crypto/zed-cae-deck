@@ -62,7 +62,15 @@
         },
         {
           "type": "SYMBOL",
+          "name": "_continuation_data_line"
+        },
+        {
+          "type": "SYMBOL",
           "name": "_bulk_command_line"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "bulk_data_card_line"
         },
         {
           "type": "SYMBOL",
@@ -270,7 +278,36 @@
         },
         {
           "type": "SYMBOL",
-          "name": "_bulk_data_tail"
+          "name": "_apdl_bulk_data_tail"
+        }
+      ]
+    },
+    "bulk_data_card_line": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_whitespace"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "command",
+          "content": {
+            "type": "SYMBOL",
+            "name": "bulk_data_card_name"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_bulk_data_card_tail"
         }
       ]
     },
@@ -524,6 +561,13 @@
         "value": "[ \\t\\f]*[+-]?(?:\\d|\\.)[^\\r\\n]*"
       }
     },
+    "_continuation_data_line": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "[ \\t\\f]*(?:\\+|\\*[ \\t,+\\-0-9.])[^\\r\\n]*"
+      }
+    },
     "_bulk_command_name": {
       "type": "TOKEN",
       "content": {
@@ -531,11 +575,25 @@
         "value": "[Ee](?:[Nn])?|[Nn]"
       }
     },
-    "_bulk_data_tail": {
+    "bulk_data_card_name": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "(?:GRIDB?|GRIDG|SPOINT|EPOINT|CORD[12][RCS]|C(?:BAR|BEAM3?|BEND|BUSH(?:1D|2D)?|FAST|GAP|ROD|SHEAR|TUBE|VISC|WELD)|C(?:MASS[1-4]|ELAS[1-5]|DAMP[1-5])|C(?:QUAD[A-Z0-9]*|TRIA[A-Z0-9]*|TETRA|PENTA|HEXA|PYRAM)|P(?:BARL?|BEAML?|BEND|BUSH(?:1D|2D)?|BUSHT|COMP[GS]?|CONEAX)|P(?:ELAS|FAST|GAP|MASS|ROD|SHEAR|SHELL|SOLID|TUBE)|MAT[A-Z0-9]*|MATT[A-Z0-9]*|MATS[A-Z0-9]*|CONM[12]|RBE[123]|RBAR1?|RROD|RSPLINE|FORCE[12]?|MOMENT[12]?|PLOAD[A-Z0-9]*|SPC[A-Z0-9]*|MPC(?:ADD)?|TEMP[A-Z0-9]*|LOAD|DLOAD|DAREA)\\*?"
+      }
+    },
+    "_apdl_bulk_data_tail": {
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
         "value": ",[^\\r\\n]*"
+      }
+    },
+    "_bulk_data_card_tail": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "(?:[ \\t\\f]*(?:,|\\*)|[ \\t\\f]+[+-]?(?:\\d|\\.))[^\\r\\n]*"
       }
     },
     "apdl_variable": {

@@ -23,6 +23,7 @@
 
 ; Fallbacks keep newer solver keywords readable before the data is refreshed.
 [(star_keyword) (slash_keyword) (tilde_keyword)] @keyword
+(bulk_data_card_name) @keyword
 (command_name) @function
 (apdl_variable) @variable
 (parameter_reference) @variable.special
