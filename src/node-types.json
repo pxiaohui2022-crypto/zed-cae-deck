@@ -34,7 +34,7 @@
         "required": true,
         "types": [
           {
-            "type": "bulk_data_card_name",
+            "type": "command_name",
             "named": true
           }
         ]
@@ -141,7 +141,7 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "identifier",
@@ -306,10 +306,6 @@
   },
   {
     "type": "apdl_variable",
-    "named": true
-  },
-  {
-    "type": "bulk_data_card_name",
     "named": true
   },
   {

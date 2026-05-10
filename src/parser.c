@@ -30,7 +30,7 @@ enum ts_symbol_identifiers {
   sym__data_line = 8,
   sym__continuation_data_line = 9,
   sym__bulk_command_name = 10,
-  sym_bulk_data_card_name = 11,
+  sym__bulk_data_card_name = 11,
   sym__apdl_bulk_data_tail = 12,
   sym__bulk_data_card_tail = 13,
   sym_apdl_variable = 14,
@@ -69,7 +69,7 @@ static const char * const ts_symbol_names[] = {
   [sym__data_line] = "_data_line",
   [sym__continuation_data_line] = "_continuation_data_line",
   [sym__bulk_command_name] = "_bulk_command_name",
-  [sym_bulk_data_card_name] = "bulk_data_card_name",
+  [sym__bulk_data_card_name] = "command_name",
   [sym__apdl_bulk_data_tail] = "_apdl_bulk_data_tail",
   [sym__bulk_data_card_tail] = "_bulk_data_card_tail",
   [sym_apdl_variable] = "apdl_variable",
@@ -108,7 +108,7 @@ static const TSSymbol ts_symbol_map[] = {
   [sym__data_line] = sym__data_line,
   [sym__continuation_data_line] = sym__continuation_data_line,
   [sym__bulk_command_name] = sym__bulk_command_name,
-  [sym_bulk_data_card_name] = sym_bulk_data_card_name,
+  [sym__bulk_data_card_name] = sym_command_name,
   [sym__apdl_bulk_data_tail] = sym__apdl_bulk_data_tail,
   [sym__bulk_data_card_tail] = sym__bulk_data_card_tail,
   [sym_apdl_variable] = sym_apdl_variable,
@@ -180,7 +180,7 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
     .visible = false,
     .named = true,
   },
-  [sym_bulk_data_card_name] = {
+  [sym__bulk_data_card_name] = {
     .visible = true,
     .named = true,
   },
@@ -935,10 +935,10 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead != '\r') ADVANCE(52);
       END_STATE();
     case 53:
-      ACCEPT_TOKEN(sym_bulk_data_card_name);
+      ACCEPT_TOKEN(sym__bulk_data_card_name);
       END_STATE();
     case 54:
-      ACCEPT_TOKEN(sym_bulk_data_card_name);
+      ACCEPT_TOKEN(sym__bulk_data_card_name);
       if (lookahead == '(') ADVANCE(24);
       if (lookahead == '*') ADVANCE(53);
       if (lookahead == '1') ADVANCE(65);
@@ -952,7 +952,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(193);
       END_STATE();
     case 55:
-      ACCEPT_TOKEN(sym_bulk_data_card_name);
+      ACCEPT_TOKEN(sym__bulk_data_card_name);
       if (lookahead == '(') ADVANCE(24);
       if (lookahead == '*') ADVANCE(53);
       if (lookahead == '1') ADVANCE(102);
@@ -968,7 +968,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(193);
       END_STATE();
     case 56:
-      ACCEPT_TOKEN(sym_bulk_data_card_name);
+      ACCEPT_TOKEN(sym__bulk_data_card_name);
       if (lookahead == '(') ADVANCE(24);
       if (lookahead == '*') ADVANCE(53);
       if (lookahead == '1') ADVANCE(102);
@@ -983,7 +983,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(193);
       END_STATE();
     case 57:
-      ACCEPT_TOKEN(sym_bulk_data_card_name);
+      ACCEPT_TOKEN(sym__bulk_data_card_name);
       if (lookahead == '(') ADVANCE(24);
       if (lookahead == '*') ADVANCE(53);
       if (lookahead == '3') ADVANCE(65);
@@ -997,7 +997,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(193);
       END_STATE();
     case 58:
-      ACCEPT_TOKEN(sym_bulk_data_card_name);
+      ACCEPT_TOKEN(sym__bulk_data_card_name);
       if (lookahead == '(') ADVANCE(24);
       if (lookahead == '*') ADVANCE(53);
       if (lookahead == '@') ADVANCE(6);
@@ -1011,7 +1011,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(193);
       END_STATE();
     case 59:
-      ACCEPT_TOKEN(sym_bulk_data_card_name);
+      ACCEPT_TOKEN(sym__bulk_data_card_name);
       if (lookahead == '(') ADVANCE(24);
       if (lookahead == '*') ADVANCE(53);
       if (lookahead == '@') ADVANCE(6);
@@ -1025,7 +1025,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(193);
       END_STATE();
     case 60:
-      ACCEPT_TOKEN(sym_bulk_data_card_name);
+      ACCEPT_TOKEN(sym__bulk_data_card_name);
       if (lookahead == '(') ADVANCE(24);
       if (lookahead == '*') ADVANCE(53);
       if (lookahead == '@') ADVANCE(6);
@@ -1040,7 +1040,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('A' <= lookahead && lookahead <= 'Z')) ADVANCE(64);
       END_STATE();
     case 61:
-      ACCEPT_TOKEN(sym_bulk_data_card_name);
+      ACCEPT_TOKEN(sym__bulk_data_card_name);
       if (lookahead == '(') ADVANCE(24);
       if (lookahead == '*') ADVANCE(53);
       if (lookahead == '@') ADVANCE(6);
@@ -1055,7 +1055,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(193);
       END_STATE();
     case 62:
-      ACCEPT_TOKEN(sym_bulk_data_card_name);
+      ACCEPT_TOKEN(sym__bulk_data_card_name);
       if (lookahead == '(') ADVANCE(24);
       if (lookahead == '*') ADVANCE(53);
       if (lookahead == '@') ADVANCE(6);
@@ -1070,7 +1070,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(193);
       END_STATE();
     case 63:
-      ACCEPT_TOKEN(sym_bulk_data_card_name);
+      ACCEPT_TOKEN(sym__bulk_data_card_name);
       if (lookahead == '(') ADVANCE(24);
       if (lookahead == '*') ADVANCE(53);
       if (lookahead == '@') ADVANCE(6);
@@ -1085,7 +1085,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(193);
       END_STATE();
     case 64:
-      ACCEPT_TOKEN(sym_bulk_data_card_name);
+      ACCEPT_TOKEN(sym__bulk_data_card_name);
       if (lookahead == '(') ADVANCE(24);
       if (lookahead == '*') ADVANCE(53);
       if (lookahead == '@') ADVANCE(6);
@@ -1098,7 +1098,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('A' <= lookahead && lookahead <= 'Z')) ADVANCE(64);
       END_STATE();
     case 65:
-      ACCEPT_TOKEN(sym_bulk_data_card_name);
+      ACCEPT_TOKEN(sym__bulk_data_card_name);
       if (lookahead == '(') ADVANCE(24);
       if (lookahead == '*') ADVANCE(53);
       if (lookahead == '@') ADVANCE(6);
@@ -3009,7 +3009,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym__data_line] = ACTIONS(1),
     [sym__continuation_data_line] = ACTIONS(1),
     [sym__bulk_command_name] = ACTIONS(1),
-    [sym_bulk_data_card_name] = ACTIONS(1),
+    [sym__bulk_data_card_name] = ACTIONS(1),
     [sym__apdl_bulk_data_tail] = ACTIONS(1),
     [sym_apdl_variable] = ACTIONS(1),
     [sym_number] = ACTIONS(1),
@@ -3043,7 +3043,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym__data_line] = ACTIONS(15),
     [sym__continuation_data_line] = ACTIONS(11),
     [sym__bulk_command_name] = ACTIONS(17),
-    [sym_bulk_data_card_name] = ACTIONS(19),
+    [sym__bulk_data_card_name] = ACTIONS(19),
     [sym_apdl_variable] = ACTIONS(21),
     [sym_number] = ACTIONS(9),
     [sym_string] = ACTIONS(23),
@@ -3075,7 +3075,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym__data_line] = ACTIONS(33),
     [sym__continuation_data_line] = ACTIONS(31),
     [sym__bulk_command_name] = ACTIONS(17),
-    [sym_bulk_data_card_name] = ACTIONS(19),
+    [sym__bulk_data_card_name] = ACTIONS(19),
     [sym_apdl_variable] = ACTIONS(21),
     [sym_number] = ACTIONS(9),
     [sym_string] = ACTIONS(23),
@@ -3107,7 +3107,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym__data_line] = ACTIONS(54),
     [sym__continuation_data_line] = ACTIONS(48),
     [sym__bulk_command_name] = ACTIONS(57),
-    [sym_bulk_data_card_name] = ACTIONS(60),
+    [sym__bulk_data_card_name] = ACTIONS(60),
     [sym_apdl_variable] = ACTIONS(63),
     [sym_number] = ACTIONS(45),
     [sym_string] = ACTIONS(66),
@@ -3130,7 +3130,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym__data_line] = ACTIONS(37),
     [sym__continuation_data_line] = ACTIONS(75),
     [sym__bulk_command_name] = ACTIONS(75),
-    [sym_bulk_data_card_name] = ACTIONS(75),
+    [sym__bulk_data_card_name] = ACTIONS(75),
     [sym_apdl_variable] = ACTIONS(37),
     [sym_number] = ACTIONS(75),
     [sym_string] = ACTIONS(37),
@@ -3152,7 +3152,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_slash_keyword] = ACTIONS(81),
     [sym_tilde_keyword] = ACTIONS(81),
     [sym__bulk_command_name] = ACTIONS(83),
-    [sym_bulk_data_card_name] = ACTIONS(85),
+    [sym__bulk_data_card_name] = ACTIONS(85),
     [sym_apdl_variable] = ACTIONS(87),
     [sym_number] = ACTIONS(79),
     [sym_string] = ACTIONS(79),
@@ -3171,7 +3171,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(83), 1,
       sym__bulk_command_name,
     ACTIONS(85), 1,
-      sym_bulk_data_card_name,
+      sym__bulk_data_card_name,
     ACTIONS(91), 1,
       sym_identifier,
     ACTIONS(93), 1,

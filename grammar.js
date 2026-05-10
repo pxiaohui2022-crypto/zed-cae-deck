@@ -94,7 +94,7 @@ module.exports = grammar({
 
     bulk_data_card_line: $ => seq(
       optional($._whitespace),
-      field("command", $.bulk_data_card_name),
+      field("command", alias($._bulk_data_card_name, $.command_name)),
       $._bulk_data_card_tail,
     ),
 
@@ -144,7 +144,7 @@ module.exports = grammar({
     _data_line: _ => token(/[ \t\f]*[+-]?(?:\d|\.)[^\r\n]*/),
     _continuation_data_line: _ => token(/[ \t\f]*(?:\+|\*[ \t,+\-0-9.])[^\r\n]*/),
     _bulk_command_name: _ => token(/[Ee](?:[Nn])?|[Nn]/),
-    bulk_data_card_name: _ => token(BULK_DATA_CARD_NAME),
+    _bulk_data_card_name: _ => token(BULK_DATA_CARD_NAME),
     _apdl_bulk_data_tail: _ => token(/,[^\r\n]*/),
     _bulk_data_card_tail: _ => token(/(?:[ \t\f]*(?:,|\*)|[ \t\f]+[+-]?(?:\d|\.))[^\r\n]*/),
     apdl_variable: _ => token(prec(1, /_[A-Za-z][A-Za-z0-9_]*(?:\([^()\r\n]*\))?/)),

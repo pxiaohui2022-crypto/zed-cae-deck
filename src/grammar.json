@@ -301,8 +301,13 @@
           "type": "FIELD",
           "name": "command",
           "content": {
-            "type": "SYMBOL",
-            "name": "bulk_data_card_name"
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_bulk_data_card_name"
+            },
+            "named": true,
+            "value": "command_name"
           }
         },
         {
@@ -575,7 +580,7 @@
         "value": "[Ee](?:[Nn])?|[Nn]"
       }
     },
-    "bulk_data_card_name": {
+    "_bulk_data_card_name": {
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",

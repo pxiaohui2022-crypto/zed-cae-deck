@@ -34,11 +34,11 @@ mesh = LIRE_MAILLAGE(FORMAT='MED')
       value: (identifier)))
   (comment)
   (bulk_data_card_line
-    command: (bulk_data_card_name))
+    command: (command_name))
   (bulk_data_card_line
-    command: (bulk_data_card_name))
+    command: (command_name))
   (bulk_data_card_line
-    command: (bulk_data_card_name))
+    command: (command_name))
   (comment)
   (keyword_line
     keyword: (slash_keyword))
