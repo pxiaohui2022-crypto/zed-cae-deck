@@ -21,6 +21,7 @@ const dataDir = path.join(repoRoot, "data");
 
 const highlightTargets = [
   "abaqus",
+  "cae-dat",
   "ansys-apdl",
   "nastran",
   "optistruct",
@@ -363,6 +364,10 @@ function writeHighlights() {
 
   const highlightByLanguage = {
     abaqus: baseHighlight({}),
+    "cae-dat": baseHighlight({
+      structuralCommandKeyword: true,
+      includeCommandNameFallback: false,
+    }),
     "ansys-apdl": baseHighlight({
       structuralCommandKeyword: true,
       includeCommandNameFallback: false,
