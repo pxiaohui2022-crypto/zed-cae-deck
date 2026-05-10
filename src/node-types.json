@@ -1,5 +1,31 @@
 [
   {
+    "type": "assignment_line",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "apdl_variable",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "equals",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "command_line",
     "named": true,
     "fields": {
@@ -13,6 +39,10 @@
           },
           {
             "type": "delimiter",
+            "named": true
+          },
+          {
+            "type": "equals",
             "named": true
           },
           {
@@ -55,6 +85,10 @@
           "named": true
         },
         {
+          "type": "equals",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -80,10 +114,6 @@
         },
         {
           "type": "string",
-          "named": true
-        },
-        {
-          "type": "whitespace",
           "named": true
         }
       ]
@@ -144,6 +174,10 @@
           "named": true
         },
         {
+          "type": "equals",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -169,10 +203,6 @@
         },
         {
           "type": "string",
-          "named": true
-        },
-        {
-          "type": "whitespace",
           "named": true
         }
       ]
@@ -205,11 +235,25 @@
             "named": true
           },
           {
+            "type": "parameter_reference",
+            "named": true
+          },
+          {
             "type": "string",
             "named": true
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "equals",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -222,6 +266,10 @@
       "required": false,
       "types": [
         {
+          "type": "assignment_line",
+          "named": true
+        },
+        {
           "type": "command_line",
           "named": true
         },
@@ -232,21 +280,13 @@
         {
           "type": "keyword_line",
           "named": true
-        },
-        {
-          "type": "line_ending",
-          "named": true
-        },
-        {
-          "type": "whitespace",
-          "named": true
         }
       ]
     }
   },
   {
-    "type": "=",
-    "named": false
+    "type": "apdl_variable",
+    "named": true
   },
   {
     "type": "comment",
@@ -257,11 +297,11 @@
     "named": true
   },
   {
-    "type": "identifier",
+    "type": "equals",
     "named": true
   },
   {
-    "type": "line_ending",
+    "type": "identifier",
     "named": true
   },
   {
@@ -298,10 +338,6 @@
   },
   {
     "type": "tilde_keyword",
-    "named": true
-  },
-  {
-    "type": "whitespace",
     "named": true
   }
 ]

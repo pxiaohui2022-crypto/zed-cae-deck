@@ -5,8 +5,8 @@ Zed language extension for syntax highlighting common CAE solver deck files.
 Supported language entries:
 
 - Abaqus Input: `.inp`
-- Ansys APDL / CDB: `.cdb`, `.mac`, `.ans`
-- Nastran Bulk Data: `.bdf`, `.nas`, `.dat`
+- Ansys APDL / CDB: `.cdb`, `.mac`, `.ans`, `.dat`
+- Nastran Bulk Data: `.bdf`, `.nas`
 - OptiStruct Bulk Data: `.fem`
 - LS-DYNA Keyword: `.k`, `.key`, `.dyn`
 - Code_Aster: `.comm`, `.mail`, `.export`
@@ -15,10 +15,16 @@ Supported language entries:
 The parser is intentionally shared and lightweight. Card-style keyword families
 such as `*...`, `/...`, and `~...` are highlighted structurally to keep large
 decks responsive, while exact command lists are used where they change the
-scope, such as Nastran/OptiStruct/APDL command names and Code_Aster calls. It
-highlights comments, solver keyword cards, parameter assignments, strings,
-numbers, delimiters, operators, and LS-DYNA parameter references across
-fixed-field and comma-delimited deck styles.
+scope, such as Nastran/OptiStruct command names and Code_Aster calls. APDL
+commands use line-start structural highlighting so generated lowercase command
+blocks stay fast. The extension highlights comments, solver keyword cards,
+parameter assignments, strings, numbers, delimiters, operators, and LS-DYNA
+parameter references across fixed-field and comma-delimited deck styles.
+
+Large generated numeric blocks are parsed as hidden data lines instead of
+highlighting every numeric field. APDL `n,`, `e,`, and `en,` bulk rows use the
+same fast path. This keeps multi-million-line solver decks usable in Zed while
+preserving command/card highlighting around those blocks.
 
 Generated keyword coverage:
 

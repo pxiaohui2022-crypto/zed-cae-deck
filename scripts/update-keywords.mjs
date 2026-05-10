@@ -281,6 +281,7 @@ function baseHighlight({
   commandNames = [],
   identifierFunctions = [],
   identifierProperties = [],
+  structuralCommandKeyword = false,
   includeCommandNameFallback = true,
 }) {
   const parts = [
@@ -291,6 +292,15 @@ function baseHighlight({
 
   if (commandNames.length) {
     parts.push(matchPatterns("command_name", "@keyword", commandNames));
+  }
+
+  if (structuralCommandKeyword) {
+    parts.push([
+      "((command_line",
+      "  command: (command_name",
+      "    (identifier) @keyword))",
+      "  (#match? @keyword \"^[A-Za-z][A-Za-z0-9_.'-]*$\"))",
+    ].join("\n"));
   }
 
   if (identifierFunctions.length) {
@@ -307,6 +317,7 @@ function baseHighlight({
       "; Fallbacks keep newer solver keywords readable before the data is refreshed.",
       "[(star_keyword) (slash_keyword) (tilde_keyword)] @keyword",
       includeCommandNameFallback ? "(command_name) @function" : "",
+      "(apdl_variable) @variable",
       "(parameter_reference) @variable.special",
       "",
       "(parameter",
@@ -337,6 +348,7 @@ function baseHighlight({
       "  (string) @string)",
       "",
       "(delimiter) @punctuation.delimiter",
+      "(equals) @operator",
       "(operator) @operator",
       "(punctuation) @punctuation.bracket",
       "",
@@ -347,14 +359,13 @@ function baseHighlight({
 }
 
 function writeHighlights() {
-  const apdlCommands = readList("ansys_apdl_commands");
-  const apdlPlain = apdlCommands.filter((command) => !/^[*/~]/.test(command));
   const codeAsterCommands = readList("code_aster_commands");
 
   const highlightByLanguage = {
     abaqus: baseHighlight({}),
     "ansys-apdl": baseHighlight({
-      commandNames: apdlPlain,
+      structuralCommandKeyword: true,
+      includeCommandNameFallback: false,
     }),
     nastran: baseHighlight({ commandNames: readList("nastran_cards") }),
     optistruct: baseHighlight({ commandNames: readList("optistruct_cards") }),
