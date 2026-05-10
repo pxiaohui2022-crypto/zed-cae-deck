@@ -17,12 +17,16 @@ derived from those generated lists.
   `https://github.com/SteveDoyle2/pyNastran`, BSD-style license.
 - OptiStruct entries: `sleutho/optistruct` TextMate grammar,
   `https://github.com/sleutho/optistruct`, MIT license.
+- Code_Aster command and Syntaxe identifiers: local mirror of the official
+  Code_Aster v18 documentation, generated from
+  `https://codeaster.gitlab.io/doc/docaster/`. The generator reads
+  `CODE_ASTER_DOC_ROOT` and stores identifier names only.
 
 ## Code_Aster
 
-Code_Aster command catalogs found in `codeaster/src`
+Code_Aster source command catalogs found in `codeaster/src`
 (`https://gitlab.com/codeaster/src`) and existing VS Code extensions such as
 `https://github.com/simvia-tech/vs-code-aster` are GPL-licensed. This
-repository is MIT-licensed, so the generated data does not bundle those
-catalogs. The Code_Aster language entry currently uses structural highlighting
-only.
+repository is MIT-licensed, so the generated data does not copy those catalogs
+or highlighting rules. It extracts only command and keyword identifiers from the
+local documentation mirror.

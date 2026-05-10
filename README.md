@@ -24,10 +24,8 @@ Generated keyword coverage:
 - Nastran: 706 bulk-data and case-control entries from pyNastran.
 - OptiStruct: 625 entries from the OptiStruct TextMate grammar.
 - LS-DYNA: 3168 keywords from PyDYNA `kwd.json`.
-- Code_Aster: structural highlighting for commands, factors, parameters,
-  strings, numbers, comments, and delimiters. Complete Code_Aster command
-  catalogs found so far are GPL-licensed, so they are not bundled into this MIT
-  extension.
+- Code_Aster: 250 commands and 5941 Syntaxe identifiers from the local
+  Code_Aster v18 documentation mirror.
 
 See `THIRD_PARTY.md` for source attribution and license notes.
 
@@ -44,12 +42,15 @@ See `THIRD_PARTY.md` for source attribution and license notes.
    data changes:
 
    ```sh
-   CAE_KEYWORD_SOURCE_ROOT=/tmp/cae-keyword-sources npm run update:keywords
+   CAE_KEYWORD_SOURCE_ROOT=/tmp/cae-keyword-sources \
+   CODE_ASTER_DOC_ROOT=/home/oem/codeaster-doc \
+   npm run update:keywords
    npm run generate
    ```
 
    The source root should contain the checked-out upstream repositories listed
-   in `THIRD_PARTY.md`.
+   in `THIRD_PARTY.md`. `CODE_ASTER_DOC_ROOT` should point at a local
+   Code_Aster documentation mirror with `INDEX.md` and `markdown/u/`.
 
 3. Verify the grammar and example highlighting:
 

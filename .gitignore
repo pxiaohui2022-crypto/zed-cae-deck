@@ -1,5 +1,6 @@
 node_modules/
 build/
+grammars/
 *.log
 *.so
 *.dylib
