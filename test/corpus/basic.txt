@@ -33,7 +33,7 @@ mesh = LIRE_MAILLAGE(FORMAT='MED')
       value: (identifier)))
   (line_ending)
   (command_line
-    (number)
+    command: (number)
     (delimiter)
     (whitespace)
     (number)
@@ -47,7 +47,8 @@ mesh = LIRE_MAILLAGE(FORMAT='MED')
   (comment)
   (line_ending)
   (command_line
-    (identifier)
+    command: (command_name
+      (identifier))
     (delimiter)
     (number)
     (delimiter)
@@ -64,7 +65,8 @@ mesh = LIRE_MAILLAGE(FORMAT='MED')
     keyword: (slash_keyword))
   (line_ending)
   (command_line
-    (identifier)
+    command: (command_name
+      (identifier))
     (delimiter)
     (identifier)
     (delimiter)
@@ -75,7 +77,8 @@ mesh = LIRE_MAILLAGE(FORMAT='MED')
   (comment)
   (line_ending)
   (command_line
-    (identifier)
+    command: (command_name
+      (identifier))
     (whitespace)
     (operator)
     (whitespace)

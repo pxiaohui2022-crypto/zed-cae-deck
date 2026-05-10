@@ -23,21 +23,22 @@ module.exports = grammar({
 
     keyword_line: $ => seq(
       optional($.whitespace),
-      field("keyword", choice($.star_keyword, $.slash_keyword)),
+      field("keyword", choice($.star_keyword, $.slash_keyword, $.tilde_keyword)),
       repeat($._item),
     ),
 
     command_line: $ => seq(
       optional($.whitespace),
-      choice(
+      field("command", choice(
         $.parameter,
+        $.parameter_reference,
         $.number,
         $.string,
-        $.identifier,
+        $.command_name,
         $.delimiter,
         $.operator,
         $.punctuation,
-      ),
+      )),
       repeat($._item),
     ),
 
@@ -45,6 +46,7 @@ module.exports = grammar({
       $.whitespace,
       $.comment,
       $.parameter,
+      $.parameter_reference,
       $.number,
       $.string,
       $.identifier,
@@ -59,6 +61,15 @@ module.exports = grammar({
       field("value", choice($.number, $.string, $.identifier)),
     ),
 
+    command_name: $ => choice($.identifier, $.qualified_command_name),
+
+    qualified_command_name: _ => token(choice(
+      /@[A-Za-z_][A-Za-z0-9_.'@-]*/,
+      /[A-Za-z_][A-Za-z0-9_.'@-]*\([A-Za-z0-9_/-]+\)/,
+    )),
+
+    parameter_reference: _ => token(seq("&", /[A-Za-z_][A-Za-z0-9_]*/)),
+
     comment: _ => token(choice(
       seq("**", /[^\r\n]*/),
       seq("$", /[^\r\n]*/),
@@ -67,8 +78,9 @@ module.exports = grammar({
       seq("%", /[^\r\n]*/),
     )),
 
-    star_keyword: _ => token(/\*[A-Za-z][A-Za-z0-9_+\-]*/),
+    star_keyword: _ => token(/\*[A-Za-z][A-Za-z0-9_+\-/()]*(?:[ \t]+[A-Za-z0-9_+\-/()]+)*/),
     slash_keyword: _ => token(/\/[A-Za-z][A-Za-z0-9_]*/),
+    tilde_keyword: _ => token(/~[A-Za-z][A-Za-z0-9_]*/),
     identifier: _ => /[A-Za-z_][A-Za-z0-9_.'-]*/,
     number: _ => token(/[+-]?(?:(?:\d+\.\d*)|(?:\.\d+)|(?:\d+))(?:(?:[EeDd][+-]?\d+)|(?:[+-]\d+))?/),
     string: _ => token(choice(

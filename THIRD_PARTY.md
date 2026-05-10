@@ -1,0 +1,28 @@
+# Third-Party Keyword Sources
+
+The generated keyword data in `data/*.txt` is refreshed by
+`scripts/update-keywords.mjs`. The highlight queries under `languages/*` are
+derived from those generated lists.
+
+## Sources
+
+- Abaqus keywords: Abaqus 2024 keyword browser page,
+  `https://docs.software.vt.edu/abaqusv2024/English/SIMACAECAERefMap/simacae-c-gen-kwbrowser.htm`.
+  Only keyword names are extracted.
+- LS-DYNA keywords: `ansys/pydyna` `codegen/kwd.json`,
+  `https://github.com/ansys/pydyna`, MIT license.
+- Ansys APDL commands: `ansys/pymapdl` command wrapper docstrings,
+  `https://github.com/ansys/pymapdl`, MIT license.
+- Nastran cards and case-control entries: `pyNastran`,
+  `https://github.com/SteveDoyle2/pyNastran`, BSD-style license.
+- OptiStruct entries: `sleutho/optistruct` TextMate grammar,
+  `https://github.com/sleutho/optistruct`, MIT license.
+
+## Code_Aster
+
+Code_Aster command catalogs found in `codeaster/src`
+(`https://gitlab.com/codeaster/src`) and existing VS Code extensions such as
+`https://github.com/simvia-tech/vs-code-aster` are GPL-licensed. This
+repository is MIT-licensed, so the generated data does not bundle those
+catalogs. The Code_Aster language entry currently uses structural highlighting
+only.

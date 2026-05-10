@@ -5,7 +5,8 @@
   "main": "grammar.js",
   "scripts": {
     "generate": "tree-sitter generate",
-    "parse:examples": "tree-sitter parse examples/*"
+    "parse:examples": "tree-sitter parse examples/*",
+    "update:keywords": "node scripts/update-keywords.mjs"
   },
   "keywords": [
     "tree-sitter",

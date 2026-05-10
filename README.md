@@ -11,24 +11,59 @@ Supported language entries:
 - LS-DYNA Keyword: `.k`, `.key`, `.dyn`
 - Code_Aster: `.comm`, `.mail`, `.export`
 
-The first parser is intentionally shared and lightweight. It highlights comments,
-solver keyword cards, APDL slash/star commands, parameter assignments, strings,
-numbers, delimiters, and operators across the fixed-field and comma-delimited
-deck styles.
+The parser is intentionally shared and lightweight, while the language query
+files carry solver-specific keyword coverage. It highlights comments, solver
+keyword cards, APDL slash/star/tilde commands, parameter assignments, strings,
+numbers, delimiters, operators, and LS-DYNA parameter references across
+fixed-field and comma-delimited deck styles.
+
+Generated keyword coverage:
+
+- Abaqus: 590 keywords from the Abaqus 2024 keyword browser.
+- Ansys APDL / CDB: 1428 commands from PyMAPDL command wrappers.
+- Nastran: 706 bulk-data and case-control entries from pyNastran.
+- OptiStruct: 625 entries from the OptiStruct TextMate grammar.
+- LS-DYNA: 3168 keywords from PyDYNA `kwd.json`.
+- Code_Aster: structural highlighting for commands, factors, parameters,
+  strings, numbers, comments, and delimiters. Complete Code_Aster command
+  catalogs found so far are GPL-licensed, so they are not bundled into this MIT
+  extension.
+
+See `THIRD_PARTY.md` for source attribution and license notes.
 
 ## Local Development
 
-1. Generate the parser:
+1. Install dependencies and generate the parser:
 
    ```sh
    npm install
    npm run generate
    ```
 
-2. In Zed, run `zed: install dev extension` and choose this directory.
+2. Refresh generated keyword lists and highlight queries when upstream solver
+   data changes:
+
+   ```sh
+   CAE_KEYWORD_SOURCE_ROOT=/tmp/cae-keyword-sources npm run update:keywords
+   npm run generate
+   ```
+
+   The source root should contain the checked-out upstream repositories listed
+   in `THIRD_PARTY.md`.
+
+3. Verify the grammar and example highlighting:
+
+   ```sh
+   npx tree-sitter test
+   npm run parse:examples
+   npx tree-sitter build
+   npx tree-sitter query languages/abaqus/highlights.scm examples/abaqus.inp
+   ```
+
+4. In Zed, run `zed: install dev extension` and choose this directory.
    Zed requires Rust installed via rustup when loading dev extensions.
 
-3. Open one of the files under `examples/` or a solver deck from your project.
+5. Open one of the files under `examples/` or a solver deck from your project.
 
 When publishing, replace the `file://` URLs in `extension.toml` and
 `tree-sitter.json` with the final GitHub repository URL and pin `rev` to a

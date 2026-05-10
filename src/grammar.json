@@ -94,6 +94,10 @@
               {
                 "type": "SYMBOL",
                 "name": "slash_keyword"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "tilde_keyword"
               }
             ]
           }
@@ -123,37 +127,45 @@
           ]
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "parameter"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "number"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "string"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "identifier"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "delimiter"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "operator"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "punctuation"
-            }
-          ]
+          "type": "FIELD",
+          "name": "command",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "parameter"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "parameter_reference"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "number"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "string"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "command_name"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "delimiter"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "operator"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "punctuation"
+              }
+            ]
+          }
         },
         {
           "type": "REPEAT",
@@ -178,6 +190,10 @@
         {
           "type": "SYMBOL",
           "name": "parameter"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "parameter_reference"
         },
         {
           "type": "SYMBOL",
@@ -242,6 +258,51 @@
           }
         }
       ]
+    },
+    "command_name": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "qualified_command_name"
+        }
+      ]
+    },
+    "qualified_command_name": {
+      "type": "TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "@[A-Za-z_][A-Za-z0-9_.'@-]*"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[A-Za-z_][A-Za-z0-9_.'@-]*\\([A-Za-z0-9_/-]+\\)"
+          }
+        ]
+      }
+    },
+    "parameter_reference": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "&"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[A-Za-z_][A-Za-z0-9_]*"
+          }
+        ]
+      }
     },
     "comment": {
       "type": "TOKEN",
@@ -320,7 +381,7 @@
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "\\*[A-Za-z][A-Za-z0-9_+\\-]*"
+        "value": "\\*[A-Za-z][A-Za-z0-9_+\\-/()]*(?:[ \\t]+[A-Za-z0-9_+\\-/()]+)*"
       }
     },
     "slash_keyword": {
@@ -328,6 +389,13 @@
       "content": {
         "type": "PATTERN",
         "value": "\\/[A-Za-z][A-Za-z0-9_]*"
+      }
+    },
+    "tilde_keyword": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "~[A-Za-z][A-Za-z0-9_]*"
       }
     },
     "identifier": {
