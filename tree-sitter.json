@@ -33,11 +33,11 @@
     "description": "Tree-sitter grammar for common CAE solver deck files.",
     "authors": [
       {
-        "name": "oem"
+        "name": "pxiaohui2022-crypto"
       }
     ],
     "links": {
-      "repository": "file:///home/oem/zedplugin"
+      "repository": "https://github.com/pxiaohui2022-crypto/zed-cae-deck"
     }
   }
 }

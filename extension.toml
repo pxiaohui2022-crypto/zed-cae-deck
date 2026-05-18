@@ -2,10 +2,10 @@ id = "cae-deck"
 name = "CAE Deck"
 version = "0.1.0"
 schema_version = 1
-authors = ["oem"]
+authors = ["pxiaohui2022-crypto"]
 description = "Syntax highlighting for common CAE solver deck formats."
-repository = "file:///home/oem/zedplugin"
+repository = "https://github.com/pxiaohui2022-crypto/zed-cae-deck"
 
 [grammars.cae_deck]
-repository = "file:///home/oem/zedplugin"
-rev = "ee13f5457b675d47f2b1ad163874a8ffe11af055"
+repository = "https://github.com/pxiaohui2022-crypto/zed-cae-deck"
+rev = "70e7dd1f17e4c87242159ae7a8ab8c8ac6d0215e"

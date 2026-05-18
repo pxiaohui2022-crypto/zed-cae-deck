@@ -6,3 +6,5 @@ grammars/
 *.dylib
 *.dll
 *.wasm
+githubsshkey
+githubsshkey.pub

@@ -20,7 +20,7 @@
     "code-aster",
     "radioss"
   ],
-  "author": "oem",
+  "author": "pxiaohui2022-crypto",
   "license": "MIT",
   "devDependencies": {
     "tree-sitter-cli": "^0.25.10"
